@@ -4,25 +4,13 @@ import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Indication
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUp
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.fragment.app.Fragment
@@ -73,22 +61,6 @@ fun ComponentActivity.ProvideThemedContent(
     }
 }
 
-fun Modifier.clearFocusOnGesture(): Modifier {
-    return this.composed {
-        val focusManager = LocalFocusManager.current
-
-        pointerInput(Unit) {
-            detectVerticalDragGestures { _, _ ->
-                focusManager.clearFocus()
-            }
-        }.pointerInput(Unit) {
-            detectTapGestures {
-                focusManager.clearFocus()
-            }
-        }
-    }
-}
-
 /**
  * Custom pointer event handler that ignores out-of-bounds events.
  *
@@ -112,34 +84,6 @@ suspend fun AwaitPointerEventScope.waitForUpOrCancellationIgnoringBounds(
         val consumeCheck = awaitPointerEvent(PointerEventPass.Final)
         if (consumeCheck.changes.fastAny { it.isConsumed }) {
             return null
-        }
-    }
-}
-
-fun Modifier.dashedBorder(
-    color: Color,
-    cornerRadius: Dp,
-    strokeWidth: Dp,
-    dashWidth: Dp,
-    dashGap: Dp = dashWidth,
-): Modifier {
-    return drawWithCache {
-        onDrawBehind {
-            drawRoundRect(
-                color = color,
-                cornerRadius = CornerRadius(
-                    x = cornerRadius.toPx()
-                ),
-                style = Stroke(
-                    width = strokeWidth.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(
-                        intervals = floatArrayOf(
-                            dashWidth.toPx(),
-                            dashGap.toPx()
-                        ),
-                    )
-                )
-            )
         }
     }
 }

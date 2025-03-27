@@ -14,9 +14,9 @@ import com.inconceptlabs.designsystem.components.buttons.TextButton
 import com.inconceptlabs.designsystem.components.core.Icon
 import com.inconceptlabs.designsystem.components.core.LocalCoreTokens
 import com.inconceptlabs.designsystem.components.core.Text
+import com.inconceptlabs.designsystem.modifiers.dashedBorder
 import com.inconceptlabs.designsystem.theme.attributes.KeyColor
 import com.inconceptlabs.designsystem.theme.colors.paletteColors
-import com.inconceptlabs.designsystem.utils.dashedBorder
 
 @Composable
 fun EmptyItem(

@@ -19,11 +19,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -74,25 +72,18 @@ fun InputForm(
 
     val isFocused by interactionSource.collectIsFocusedAsState()
 
-    var state by remember {
+    val state by remember(errorMessageRes, isFocused) {
         val value = when {
-            isFocused -> InputFormState.Focused
-            else -> InputFormState.Empty
-        }
-        mutableStateOf(value)
-    }
-
-    LaunchedEffect(errorMessageRes, isFocused) {
-        state = when {
             errorMessageRes != null -> InputFormState.Error
             isFocused -> InputFormState.Focused
             input.isEmpty() -> InputFormState.Empty
             else -> InputFormState.Active
         }
+        mutableStateOf(value)
     }
 
     CompositionLocalProvider(
-        LocalComponentState provides state
+        LocalComponentState providesDefault state,
     ) {
         BasicTextField(
             value = input,
